@@ -3,29 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سند 🛡️ | تأمين ذكي للفعاليات</title>
+<title>سند | تأمين ذكي للفعاليات</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <!-- الشريط الجانبي -->
 <aside class="sidebar">
-  <div class="logo">سند 🛡️</div>
+  <div class="logo">سند</div>
   <p class="tagline">تأمين ذكي للفعاليات</p>
   <nav>
-    <button class="nav active" data-screen="dashboard" onclick="showScreen('dashboard', this)">🏠 لوحة التحكم</button>
-    <button class="nav" data-screen="activate" onclick="showScreen('activate', this)">🎪 تفعيل الحماية</button>
-    <button class="nav" data-screen="gates" onclick="showScreen('gates', this)">🚪 البوابات</button>
-    <button class="nav" data-screen="claims" onclick="showScreen('claims', this)">📋 المطالبات</button>
-    <button class="nav" data-screen="about" onclick="showScreen('about', this)">👥 لمن سند؟</button>
+    <button class="nav active" data-screen="dashboard" onclick="showScreen('dashboard', this)">لوحة التحكم</button>
+    <button class="nav" data-screen="activate" onclick="showScreen('activate', this)">تفعيل الحماية</button>
+    <button class="nav" data-screen="gates" onclick="showScreen('gates', this)">البوابات</button>
+    <button class="nav" data-screen="claims" onclick="showScreen('claims', this)">المطالبات</button>
+    <button class="nav" data-screen="about" onclick="showScreen('about', this)">لمن سند؟</button>
   </nav>
-  <div class="side-note">✨ فعالية محمية بسند</div>
+  <div class="side-note">فعالية محمية بسند</div>
 </aside>
 
 <main>
   <!-- لوحة التحكم -->
   <section id="dashboard" class="screen active">
-    <h1>أهلاً بك في سند 👋</h1>
+    <h1>أهلاً بك في سند</h1>
     <p class="sub">نظرة سريعة على فعاليتك اليوم</p>
     <div class="stats">
       <div class="stat"><span>حالة الحماية</span><b id="statProtection">غير مفعلة</b></div>
@@ -34,7 +34,7 @@
       <div class="stat"><span>أقل بوابة ازدحاماً</span><b id="statGate">البوابة ٢</b></div>
     </div>
     <div class="card">
-      <h2>🔔 تنبيهات اليوم</h2>
+      <h2>تنبيهات اليوم</h2>
       <ul class="alerts" id="alerts">
         <li>🌤️ الطقس صافي اليوم، لا تنبيهات طقس.</li>
         <li>🚪 البوابة ١ مزدحمة، وجّه الزوار للبوابة ٢.</li>
@@ -45,7 +45,7 @@
 
   <!-- تفعيل الحماية -->
   <section id="activate" class="screen">
-    <h1>تفعيل حماية فعاليتك 🎪</h1>
+    <h1>تفعيل حماية فعاليتك</h1>
     <p class="sub">اختر التفاصيل واحسب القسط في ثواني</p>
     <div class="card">
       <label>اسم الفعالية</label>
@@ -74,7 +74,7 @@
 
   <!-- البوابات -->
   <section id="gates" class="screen">
-    <h1>حالة البوابات 🚪</h1>
+    <h1>حالة البوابات</h1>
     <p class="sub">ازدحام مباشر يتحدث كل ٢٠ ثانية</p>
     <div class="card">
       <div id="gatesList"></div>
@@ -84,7 +84,7 @@
 
   <!-- المطالبات -->
   <section id="claims" class="screen">
-    <h1>المطالبات 📋</h1>
+    <h1>المطالبات</h1>
     <p class="sub">إذا صار تأخير أو طقس سيئ، التعويض يوصلك تلقائياً</p>
     <div class="card" id="claimsList">
       <p class="empty">لا توجد مطالبات بعد. فعّل الحماية أولاً من صفحة تفعيل الحماية.</p>
@@ -93,7 +93,7 @@
 
   <!-- لمن سند -->
   <section id="about" class="screen">
-    <h1>لمن سند؟ 👥</h1>
+    <h1>لمن سند؟</h1>
     <div class="who">
       <div><b>العارضون وأصحاب البوثات</b><br>تنبيه طقس قبل الفعالية بيوم،
         تسعير حسب الموقع مفتوح أو مغلق، لوحة زوار وأوقات ذروة، وباقة موسم كامل.</div>
