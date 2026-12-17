@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>سند - تأمين الفعاليات</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#f2f6fa; margin:0; }
+  .box { max-width:640px; margin:36px auto; background:#fff; padding:26px;
+         border-radius:14px; box-shadow:0 4px 18px rgba(0,0,0,.08); }
+  h1 { color:#0b6e4f; margin-bottom:2px; }
+  .sub { color:#666; margin-top:0; }
+  label { display:block; margin-top:14px; font-weight:bold; }
+  select, input { width:100%; padding:10px; margin-top:6px; font-size:15px;
+                  border:1px solid #ccc; border-radius:8px; box-sizing:border-box; }
+  button { background:#0b6e4f; color:#fff; border:0; padding:12px 24px;
+           border-radius:8px; font-size:16px; cursor:pointer; margin-top:18px; }
+  .gate { display:flex; justify-content:space-between; background:#eef7f2;
+          padding:10px 14px; border-radius:8px; margin-top:8px; }
+  #result { font-size:19px; margin-top:18px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>سند 🛡️</h1>
+  <p class="sub">تأمين ذكي للفعاليات والمعارض - فعالية محمية بسند</p>
+
+  <label>نوع البوث</label>
+  <select id="booth">
+    <option value="open">ساحة مفتوحة</option>
+    <option value="closed">صالة مغلقة</option>
+  </select>
+
+  <label>عدد أيام الفعالية</label>
+  <input id="days" type="number" value="3" min="1">
+
+  <label>توقعات الطقس</label>
+  <select id="weather">
+    <option value="clear">صافي</option>
+    <option value="dust">غبار محتمل</option>
+    <option value="rain">مطر محتمل</option>
+  </select>
+
+  <button onclick="calculate()">احسب القسط وفعّل الحماية</button>
+  <p id="result"></p>
+
+  <h3>حالة البوابات الآن</h3>
+  <div class="gate"><span>البوابة 1</span><span>ازدحام عالي 🔴</span></div>
+  <div class="gate"><span>البوابة 2</span><span>أقل ازدحاماً 🟢</span></div>
+  <div class="gate"><span>البوابة 3</span><span>ازدحام متوسط 🟡</span></div>
+  <p>أفضل وقت للحضور اليوم: بعد الساعة 7 مساءً</p>
+</div>
+
+<script>
+function calculate() {
+  // base price per day, open booths cost more because of weather risk
+  let pricePerDay = document.getElementById('booth').value === 'open' ? 120 : 70;
+  let days = parseInt(document.getElementById('days').value) || 1;
+  let weather = document.getElementById('weather').value;
+
+  let total = pricePerDay * days;
+  let note = 'الطقس صافي، لا تنبيهات.';
+  if (weather === 'dust') { total *= 1.2; note = 'تنبيه: غبار محتمل، فعّلنا حماية الطقس.'; }
+  if (weather === 'rain') { total *= 1.35; note = 'تنبيه: مطر محتمل، فعّلنا حماية الطقس وخيار نقل الموعد.'; }
+
+  document.getElementById('result').textContent =
+    'القسط: ' + Math.round(total) + ' ريال لـ ' + days + ' أيام. ' + note +
+    ' فعاليتك الآن محمية بسند ✅';
+}
+</script>
+</body>
+</html>
